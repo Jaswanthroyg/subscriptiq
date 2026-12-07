@@ -1,0 +1,15 @@
+services:
+  db:
+    image: postgres:16
+    container_name: subscriptiq_db
+    environment:
+      POSTGRES_DB: subscriptiq
+      POSTGRES_USER: subscriptiq
+      POSTGRES_PASSWORD: devpassword
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:
